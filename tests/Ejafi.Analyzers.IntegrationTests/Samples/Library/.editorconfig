@@ -1,0 +1,4 @@
+root = true
+
+[Overridden.cs]
+dotnet_diagnostic.RCS1078.severity = none

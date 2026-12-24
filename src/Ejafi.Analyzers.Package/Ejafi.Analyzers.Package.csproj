@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageId>Ejafi.Analyzers</PackageId>
+    <Authors>Ejafi Software</Authors>
+    <Description>Enforces Ejafi Software's C# standards at build time with six custom rules and a tuned set of existing analyzers.</Description>
+    <PackageTags>analyzers;roslyn;code-quality;code-style</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="none" />
+    <PackageReference Include="Nullable.Extended.Analyzer" PrivateAssets="none" />
+    <PackageReference Include="Roslynator.Analyzers" PrivateAssets="none" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Ejafi.Analyzers/Ejafi.Analyzers.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../Ejafi.Analyzers.CodeFixes/Ejafi.Analyzers.CodeFixes.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../Ejafi.Analyzers/bin/$(Configuration)/netstandard2.0/Ejafi.Analyzers.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="../Ejafi.Analyzers.CodeFixes/bin/$(Configuration)/netstandard2.0/Ejafi.Analyzers.CodeFixes.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="lib/_._" Pack="true" PackagePath="lib/netstandard2.0" />
+    <None Include="buildTransitive/**" Pack="true" PackagePath="buildTransitive" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

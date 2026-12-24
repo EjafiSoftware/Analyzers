@@ -1,0 +1,43 @@
+is_global = true
+global_level = -1
+
+dotnet_analyzer_diagnostic.category-Roslynator.severity = none
+
+csharp_prefer_braces = true
+dotnet_code_quality_unused_parameters = all
+dotnet_style_namespace_match_folder = true
+roslynator_empty_string_style = field
+roslynator_null_check_style = pattern_matching
+
+dotnet_naming_rule.interfaces_start_with_i.symbols = interfaces
+dotnet_naming_rule.interfaces_start_with_i.style = i_prefix
+dotnet_naming_rule.interfaces_start_with_i.severity = warning
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_style.i_prefix.required_prefix = I
+dotnet_naming_style.i_prefix.capitalization = pascal_case
+
+dotnet_naming_rule.private_static_readonly_fields_start_with_underscore.symbols = private_static_readonly_fields
+dotnet_naming_rule.private_static_readonly_fields_start_with_underscore.style = underscore_camel_case
+dotnet_naming_rule.private_static_readonly_fields_start_with_underscore.severity = warning
+dotnet_naming_symbols.private_static_readonly_fields.applicable_kinds = field
+dotnet_naming_symbols.private_static_readonly_fields.applicable_accessibilities = private
+dotnet_naming_symbols.private_static_readonly_fields.required_modifiers = static, readonly
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+
+dotnet_diagnostic.CA1024.severity = warning
+dotnet_diagnostic.CA1031.severity = warning
+dotnet_diagnostic.CA1068.severity = warning
+dotnet_diagnostic.CA1859.severity = warning
+dotnet_diagnostic.IDE0011.severity = warning
+dotnet_diagnostic.IDE0060.severity = warning
+dotnet_diagnostic.IDE0072.severity = warning
+dotnet_diagnostic.IDE0130.severity = warning
+dotnet_diagnostic.IDE1006.severity = warning
+dotnet_diagnostic.NX0001.severity = warning
+dotnet_diagnostic.RCS1056.severity = warning
+dotnet_diagnostic.RCS1060.severity = warning
+dotnet_diagnostic.RCS1078.severity = warning
+dotnet_diagnostic.RCS1246.severity = warning
+dotnet_diagnostic.RCS1248.severity = warning
+dotnet_diagnostic.RS0030.severity = warning
