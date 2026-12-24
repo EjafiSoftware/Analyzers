@@ -9,7 +9,7 @@
     <ErrorLog>findings.sarif,version=2.1</ErrorLog>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="xunit.v3" Version="4.0.4" />
-    <PackageReference Include="Ejafi.Analyzers" Version="$(AnalyzersVersion)" PrivateAssets="all" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Ejafi.Analyzers" VersionOverride="$(AnalyzersVersion)" PrivateAssets="all" />
   </ItemGroup>
 </Project>

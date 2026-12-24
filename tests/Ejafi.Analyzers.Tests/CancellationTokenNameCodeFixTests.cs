@@ -5,7 +5,7 @@ namespace Ejafi.Analyzers.Tests;
 public sealed class CancellationTokenNameCodeFixTests
 {
     [Fact]
-    public async Task Fix_RenamesParameterAndItsUses_ByDefault() =>
+    public async Task Fix_RenamesParameterEverywhere_ByDefault() =>
         await CodeFixVerifier<CancellationTokenNameAnalyzer, CancellationTokenNameCodeFix>.VerifyAsync(
             """
             using System.Threading;

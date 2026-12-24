@@ -6,6 +6,8 @@ namespace Ejafi.Analyzers.IntegrationTests;
 /// <summary>Packs the package once and builds each sample project against it, so the tests see what a consumer sees.</summary>
 public sealed class PackedPackage : IAsyncLifetime
 {
+    private static readonly string _samples = Path.Combine(AppContext.BaseDirectory, "Samples");
+
     private readonly DirectoryInfo _workspace = Directory.CreateTempSubdirectory("ejafi-analyzers-");
     private readonly string _version = $"0.0.0-test.{Guid.NewGuid():N}";
 
@@ -16,6 +18,7 @@ public sealed class PackedPackage : IAsyncLifetime
     public async ValueTask InitializeAsync()
     {
         var feed = _workspace.CreateSubdirectory("feed");
+        CopySample("Directory.Packages.props", _workspace);
         await RunDotnetAsync($"pack \"{ReadMetadata("PackageProject")}\" -c Release -o \"{feed.FullName}\" -p:Version={_version}");
         Library = await BuildSampleAsync("Library", feed);
         Tests = await BuildSampleAsync("Tests", feed);
@@ -30,9 +33,9 @@ public sealed class PackedPackage : IAsyncLifetime
     private async Task<Findings> BuildSampleAsync(string name, DirectoryInfo feed)
     {
         var project = _workspace.CreateSubdirectory(name);
-        foreach (var file in Directory.EnumerateFiles(Path.Combine(AppContext.BaseDirectory, "Samples", name)))
+        foreach (var file in Directory.EnumerateFiles(Path.Combine(_samples, name)))
         {
-            File.Copy(file, Path.Combine(project.FullName, Path.GetFileName(file)));
+            CopySample(file, project);
         }
 
         await RunDotnetAsync(
@@ -42,6 +45,9 @@ public sealed class PackedPackage : IAsyncLifetime
             + $" -p:RestoreFallbackFolders=\"{ReadMetadata("NuGetPackageRoot").TrimEnd(Path.DirectorySeparatorChar)}\"");
         return await Findings.ReadAsync(Path.Combine(project.FullName, "findings.sarif"));
     }
+
+    private static void CopySample(string file, DirectoryInfo destination) =>
+        File.Copy(Path.Combine(_samples, file), Path.Combine(destination.FullName, Path.GetFileName(file)));
 
     private static async Task RunDotnetAsync(string arguments)
     {

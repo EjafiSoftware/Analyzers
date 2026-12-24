@@ -27,25 +27,25 @@ public sealed class PackageTests(PackedPackage package) : IClassFixture<PackedPa
     [InlineData("NX0001", "NX0001.cs")]
     [InlineData("RS0030", "RS0030.cs")]
     public void Build_ReportsOnlyThatRule_WhenLibraryBreaksIt(string rule, string file) =>
-        package.Library.For(file).Should().Equal(rule);
+        package.Library.ListRules(file).Should().Equal(rule);
 
     [Fact]
     public void Build_ReportsRule_WhenTestNameLacksParts() =>
-        package.Tests.For("EJ1005.cs").Should().Equal("EJ1005");
+        package.Tests.ListRules("EJ1005.cs").Should().Equal("EJ1005");
 
     [Fact]
     public void Build_ReportsNothing_WhenCodeFollowsStandards() =>
-        package.Library.For("Compliant.cs").Should().BeEmpty();
+        package.Library.ListRules("Compliant.cs").Should().BeEmpty();
 
     [Fact]
     public void Build_ReportsNothing_WhenDependencyRuleIsNotChosen() =>
-        package.Library.For("RuleNotChosen.cs").Should().BeEmpty();
+        package.Library.ListRules("RuleNotChosen.cs").Should().BeEmpty();
 
     [Fact]
     public void Build_ReportsNothing_WhenEditorConfigTurnsRuleOff() =>
-        package.Library.For("Overridden.cs").Should().BeEmpty();
+        package.Library.ListRules("Overridden.cs").Should().BeEmpty();
 
     [Fact]
     public void Build_ReportsNothing_WhenAsyncTestLacksSuffix() =>
-        package.Tests.For("AsyncTest.cs").Should().BeEmpty();
+        package.Tests.ListRules("AsyncTest.cs").Should().BeEmpty();
 }

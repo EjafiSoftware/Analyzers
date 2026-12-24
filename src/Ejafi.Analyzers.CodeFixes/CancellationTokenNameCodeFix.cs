@@ -3,7 +3,6 @@ using System.Composition;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeActions;
 using Microsoft.CodeAnalysis.CodeFixes;
-using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Rename;
 
@@ -22,18 +21,14 @@ internal sealed class CancellationTokenNameCodeFix : CodeFixProvider
     public override async Task RegisterCodeFixesAsync(CodeFixContext context)
     {
         var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken);
-        if (root?.FindNode(context.Span) is ParameterSyntax { Parent.Parent: { } owner } parameter && !IsNameTaken(owner))
+        if (root?.FindNode(context.Span) is ParameterSyntax { Parent.Parent: { } owner } parameter
+            && !owner.Identifiers.Contains(CancellationTokenNameAnalyzer.ExpectedName))
         {
             context.RegisterCodeFix(
                 CodeAction.Create(Title, cancellationToken => RenameAsync(context.Document, parameter, cancellationToken), Title),
                 context.Diagnostics);
         }
     }
-
-    private static bool IsNameTaken(SyntaxNode owner) =>
-        owner
-            .DescendantTokens()
-            .Any(token => token.IsKind(SyntaxKind.IdentifierToken) && token.ValueText == CancellationTokenNameAnalyzer.ExpectedName);
 
     private static async Task<Solution> RenameAsync(Document document, ParameterSyntax parameter, CancellationToken cancellationToken)
     {

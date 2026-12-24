@@ -6,10 +6,6 @@ internal static class ParameterSymbolExtensions
 {
     extension(IParameterSymbol parameter)
     {
-        public bool IsCancellationToken => parameter.Type is
-        {
-            Name: "CancellationToken",
-            ContainingNamespace: { Name: "Threading", ContainingNamespace: { Name: "System", ContainingNamespace.IsGlobalNamespace: true } }
-        };
+        public bool IsCancellationToken => parameter.Type.IsNamed("System.Threading", "CancellationToken");
     }
 }

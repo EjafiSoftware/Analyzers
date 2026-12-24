@@ -13,6 +13,7 @@
   <ItemGroup>
     <Compile Remove="Samples/**" />
     <None Include="Samples/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../Directory.Packages.props" Link="Samples/Directory.Packages.props" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <AssemblyMetadata Include="PackageProject" Value="$(MSBuildThisFileDirectory)../../src/Ejafi.Analyzers.Package" />

@@ -15,10 +15,14 @@ public sealed class SuppressionReasonTests
 
     [Theory]
     [InlineData("#pragma warning disable CS0168 // The generator emits this local.")]
-    [InlineData("#pragma warning restore CS0168")]
     [InlineData("""[SuppressMessage("Style", "IDE0060", Justification = "The framework calls it.")]""")]
+    public async Task Analyze_ReportsNothing_WhenReasonIsStated(string suppression) =>
+        await RuleVerifier<SuppressionReasonAnalyzer>.VerifyAsync(PlaceBeforeClass(suppression));
+
+    [Theory]
+    [InlineData("#pragma warning restore CS0168")]
     [InlineData("[ExcludeFromCodeCoverage]")]
-    public async Task Analyze_ReportsNothing_WhenReasonIsStatedOrNotNeeded(string line) =>
+    public async Task Analyze_ReportsNothing_WhenLineIsNotSuppression(string line) =>
         await RuleVerifier<SuppressionReasonAnalyzer>.VerifyAsync(PlaceBeforeClass(line));
 
     private static string PlaceBeforeClass(string suppression) => $$"""

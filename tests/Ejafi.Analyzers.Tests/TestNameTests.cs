@@ -11,11 +11,14 @@ public sealed class TestNameTests
     public async Task Analyze_ReportsTest_WhenNameLacksThreeParts(string member) =>
         await RuleVerifier<TestNameAnalyzer>.VerifyAsync(WrapInClass(member));
 
+    [Fact]
+    public async Task Analyze_ReportsNothing_WhenNameHasThreeParts() =>
+        await RuleVerifier<TestNameAnalyzer>.VerifyAsync(WrapInClass("[Fact] public void Ship_Fails_WhenShipped() { }"));
+
     [Theory]
-    [InlineData("[Fact] public void Ship_Fails_WhenShipped() { }")]
     [InlineData("public void Ship() { }")]
     [InlineData("[Obsolete] public void Ship() { }")]
-    public async Task Analyze_ReportsNothing_WhenNameIsCompleteOrMethodIsNotTest(string member) =>
+    public async Task Analyze_ReportsNothing_WhenMethodIsNotTest(string member) =>
         await RuleVerifier<TestNameAnalyzer>.VerifyAsync(WrapInClass(member));
 
     private static string WrapInClass(string member) => $$"""
