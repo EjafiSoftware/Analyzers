@@ -1,0 +1,7 @@
+<Project>
+  <ItemGroup>
+    <EditorConfigFiles Include="$(MSBuildThisFileDirectory)Ejafi.Analyzers.globalconfig" />
+    <EditorConfigFiles Include="$(MSBuildThisFileDirectory)Ejafi.Analyzers.AsyncSuffix.globalconfig" Condition="'$(IsTestProject)' != 'true'" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.Ejafi.txt" Visible="false" />
+  </ItemGroup>
+</Project>

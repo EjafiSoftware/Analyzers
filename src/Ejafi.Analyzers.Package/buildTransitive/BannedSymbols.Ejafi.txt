@@ -1,0 +1,7 @@
+P:System.DateTime.Now;Read the time from an injected TimeProvider
+P:System.DateTime.Today;Read the time from an injected TimeProvider
+P:System.DateTime.UtcNow;Read the time from an injected TimeProvider
+P:System.DateTimeOffset.Now;Read the time from an injected TimeProvider
+P:System.DateTimeOffset.UtcNow;Read the time from an injected TimeProvider
+N:AutoBogus;Use Soenneker.Utils.AutoBogus
+N:FluentAssertions;Use AwesomeAssertions
