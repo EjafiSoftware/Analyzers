@@ -5,13 +5,13 @@ namespace Ejafi.Analyzers.IntegrationTests;
 /// <summary>Holds the rule IDs a sample build reported, read from the compiler's SARIF log.</summary>
 public sealed class Findings
 {
-    public static readonly Findings None = new(Array.Empty<Finding>().ToLookup(finding => finding.File, finding => finding.Rule));
+    public static readonly Findings None = new(Array.Empty<string>().ToLookup(file => file));
 
     private readonly ILookup<string, string> _rulesByFile;
 
     private Findings(ILookup<string, string> rulesByFile) => _rulesByFile = rulesByFile;
 
-    public IEnumerable<string> For(string file) => _rulesByFile[file].Distinct();
+    public IEnumerable<string> ListRules(string file) => _rulesByFile[file].Distinct();
 
     public static async Task<Findings> ReadAsync(string path)
     {

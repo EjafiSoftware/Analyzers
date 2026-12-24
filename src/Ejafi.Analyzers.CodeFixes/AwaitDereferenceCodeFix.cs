@@ -16,6 +16,7 @@ internal sealed class AwaitDereferenceCodeFix : CodeFixProvider
 {
     private const string Title = "Await on its own line";
     private const string LocalName = "result";
+    private const int FirstSuffix = 2;
 
     public override ImmutableArray<string> FixableDiagnosticIds => [AwaitDereferenceAnalyzer.Id];
 
@@ -39,12 +40,12 @@ internal sealed class AwaitDereferenceCodeFix : CodeFixProvider
         && awaitExpression
             .Ancestors()
             .TakeWhile(ancestor => ancestor != statement)
-            .All(ancestor => AlwaysEvaluates(ancestor, awaitExpression))
+            .All(ancestor => IsAlwaysEvaluated(ancestor, awaitExpression))
         && !statement
             .DescendantNodes()
             .Any(node => node.Span.End <= awaitExpression.SpanStart && HasSideEffects(node));
 
-    private static bool AlwaysEvaluates(SyntaxNode ancestor, AwaitExpressionSyntax awaitExpression) =>
+    private static bool IsAlwaysEvaluated(SyntaxNode ancestor, AwaitExpressionSyntax awaitExpression) =>
         ancestor switch
         {
             AnonymousFunctionExpressionSyntax or QueryExpressionSyntax => false,
@@ -68,12 +69,9 @@ internal sealed class AwaitDereferenceCodeFix : CodeFixProvider
     private static string PickLocalName(StatementSyntax statement)
     {
         var scope = statement.FirstAncestorOrSelf<MemberDeclarationSyntax>() ?? statement.SyntaxTree.GetRoot();
-        var taken = new HashSet<string>(scope
-            .DescendantTokens()
-            .Where(token => token.IsKind(SyntaxKind.IdentifierToken))
-            .Select(token => token.ValueText));
+        var taken = new HashSet<string>(scope.Identifiers);
         return taken.Contains(LocalName)
-            ? Enumerable.Range(2, taken.Count)
+            ? Enumerable.Range(FirstSuffix, taken.Count)
                 .Select(number => LocalName + number)
                 .First(name => !taken.Contains(name))
             : LocalName;

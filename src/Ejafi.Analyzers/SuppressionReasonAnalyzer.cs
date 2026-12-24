@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -11,6 +12,7 @@ internal sealed class SuppressionReasonAnalyzer : DiagnosticAnalyzer
 {
     public const string Id = "EJ1006";
 
+    private const string AttributeNamespace = "System.Diagnostics.CodeAnalysis";
     private const string Placeholder = "<Pending>";
 
     private static readonly DiagnosticDescriptor _rule = Rule.Create(
@@ -62,15 +64,12 @@ internal sealed class SuppressionReasonAnalyzer : DiagnosticAnalyzer
     }
 
     private static bool IsSuppression(ITypeSymbol? type) =>
-        type is
-        {
-            Name: "SuppressMessageAttribute" or "UnconditionalSuppressMessageAttribute",
-            ContainingNamespace: { Name: "CodeAnalysis", ContainingNamespace.Name: "Diagnostics" }
-        };
+        type is not null
+        && (type.IsNamed(AttributeNamespace, "SuppressMessageAttribute") || type.IsNamed(AttributeNamespace, "UnconditionalSuppressMessageAttribute"));
 
     private static bool HasJustification(AttributeSyntax attribute, SyntaxNodeAnalysisContext context)
     {
-        var justification = attribute.ArgumentList?.Arguments.FirstOrDefault(argument => argument.NameEquals?.Name.Identifier.Text == "Justification");
+        var justification = attribute.ArgumentList?.Arguments.FirstOrDefault(argument => argument.NameEquals?.Name.Identifier.Text == nameof(SuppressMessageAttribute.Justification));
         return justification is not null
             && context.SemanticModel.GetConstantValue(justification.Expression, context.CancellationToken).Value is string reason
             && !string.IsNullOrWhiteSpace(reason)

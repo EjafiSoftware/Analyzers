@@ -35,6 +35,17 @@ public sealed class TupleReturnTests
     public async Task Analyze_ReportsNothing_WhenPropertyHoldsTuple() =>
         await RuleVerifier<TupleReturnAnalyzer>.VerifyAsync(WrapInClass("public (int, int) Range { get; } = (1, 2);"));
 
+    [Fact]
+    public async Task Analyze_ReportsNothing_WhenWrapperOnlySharesTaskName() =>
+        await RuleVerifier<TupleReturnAnalyzer>.VerifyAsync("""
+            public class Task<T>;
+
+            public class Subject
+            {
+                public Task<(int, int)> Read() => new();
+            }
+            """);
+
     private static string WrapInClass(string member) => $$"""
         using System.Threading.Tasks;
 

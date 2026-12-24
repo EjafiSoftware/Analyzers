@@ -11,12 +11,15 @@ public sealed class CancellationTokenNameTests
     public async Task Analyze_ReportsParameter_WhenTokenHasAnotherName(string member) =>
         await RuleVerifier<CancellationTokenNameAnalyzer>.VerifyAsync(WrapInClass(member));
 
+    [Fact]
+    public async Task Analyze_ReportsNothing_WhenNameIsCorrect() =>
+        await RuleVerifier<CancellationTokenNameAnalyzer>.VerifyAsync(WrapInClass("public void Run(CancellationToken cancellationToken) { }"));
+
     [Theory]
-    [InlineData("public void Run(CancellationToken cancellationToken) { }")]
     [InlineData("public void Run(CancellationToken request, CancellationToken shutdown) { }")]
     [InlineData("public record Job(CancellationToken Stopping);")]
     [InlineData("public Action<CancellationToken> Handler { get; } = ct => { };")]
-    public async Task Analyze_ReportsNothing_WhenNameIsRightOrExempt(string member) =>
+    public async Task Analyze_ReportsNothing_WhenParameterIsExempt(string member) =>
         await RuleVerifier<CancellationTokenNameAnalyzer>.VerifyAsync(WrapInClass(member));
 
     [Theory]

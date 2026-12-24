@@ -37,7 +37,7 @@ internal sealed class TestNameAnalyzer : DiagnosticAnalyzer
     private static bool HasThreeParts(string name)
     {
         var parts = name.Split('_');
-        return parts.Length == PartCount && parts.All(part => part.Length > 0);
+        return parts.Length == PartCount && Array.TrueForAll(parts, part => part.Length > 0);
     }
 
     private static bool IsTest(IMethodSymbol method) =>
@@ -47,6 +47,5 @@ internal sealed class TestNameAnalyzer : DiagnosticAnalyzer
 
     private static bool IsFact(INamedTypeSymbol? attribute) =>
         attribute is not null
-        && (attribute is { Name: "FactAttribute", ContainingNamespace: { Name: "Xunit", ContainingNamespace.IsGlobalNamespace: true } }
-            || IsFact(attribute.BaseType));
+        && (attribute.IsNamed("Xunit", "FactAttribute") || IsFact(attribute.BaseType));
 }

@@ -7,6 +7,6 @@
     <ErrorLog>findings.sarif,version=2.1</ErrorLog>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Ejafi.Analyzers" Version="$(AnalyzersVersion)" PrivateAssets="all" />
+    <PackageReference Include="Ejafi.Analyzers" VersionOverride="$(AnalyzersVersion)" PrivateAssets="all" />
   </ItemGroup>
 </Project>
