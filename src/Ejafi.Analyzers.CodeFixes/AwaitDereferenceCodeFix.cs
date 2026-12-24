@@ -95,8 +95,25 @@ internal sealed class AwaitDereferenceCodeFix : CodeFixProvider
             .WithAdditionalAnnotations(Formatter.Annotation);
         editor.InsertBefore(statement, local);
         editor.ReplaceNode(statement, rewritten);
-        return editor.GetChangedDocument();
+        return await FormatAsync(editor.GetChangedDocument(), FindLineEnding(editor.OriginalRoot), cancellationToken);
     }
+
+    private static async Task<Document> FormatAsync(Document document, string? lineEnding, CancellationToken cancellationToken)
+    {
+        var options = await document.GetOptionsAsync(cancellationToken);
+        return await Formatter.FormatAsync(
+            document,
+            Formatter.Annotation,
+            lineEnding is null ? options : options.WithChangedOption(FormattingOptions.NewLine, LanguageNames.CSharp, lineEnding),
+            cancellationToken);
+    }
+
+    private static string? FindLineEnding(SyntaxNode root) =>
+        root
+            .DescendantTrivia()
+            .Where(trivia => trivia.IsKind(SyntaxKind.EndOfLineTrivia))
+            .Select(trivia => trivia.ToString())
+            .FirstOrDefault();
 
     private static ExpressionSyntax FindOutermostParentheses(ExpressionSyntax expression) =>
         expression.Parent is ParenthesizedExpressionSyntax parentheses
