@@ -20,6 +20,14 @@ public sealed class AwaitDereferenceCodeFixTests
             "var result = 1;\n        var result2 = await source;\n        return result2.Length + result;");
 
     [Theory]
+    [InlineData("\n")]
+    [InlineData("\r\n")]
+    public async Task Fix_KeepsLineEnding_WhenDocumentUsesIt(string lineEnding) =>
+        await CodeFixVerifier<AwaitDereferenceAnalyzer, AwaitDereferenceCodeFix>.VerifyAsync(
+            WrapInMethod("return ({|EJ1001:await source|}).Length;").ReplaceLineEndings(lineEnding),
+            WrapInMethod("var result = await source;\n        return result.Length;").ReplaceLineEndings(lineEnding));
+
+    [Theory]
     [InlineData("return ready ? ({|EJ1001:await source|}).Length : 0;")]
     [InlineData("return ready && ({|EJ1001:await source|}).Length > 1 ? 1 : 0;")]
     [InlineData("return Accept(Accept(1, 2), ({|EJ1001:await source|}).Length);")]
@@ -31,7 +39,9 @@ public sealed class AwaitDereferenceCodeFixTests
         await VerifyAsync(statement, statement);
 
     private static async Task VerifyAsync(string statement, string expected) =>
-        await CodeFixVerifier<AwaitDereferenceAnalyzer, AwaitDereferenceCodeFix>.VerifyAsync(WrapInMethod(statement), WrapInMethod(expected));
+        await CodeFixVerifier<AwaitDereferenceAnalyzer, AwaitDereferenceCodeFix>.VerifyAsync(
+            WrapInMethod(statement).ReplaceLineEndings("\n"),
+            WrapInMethod(expected).ReplaceLineEndings("\n"));
 
     private static string WrapInMethod(string statement) => $$"""
         using System.Threading.Tasks;
